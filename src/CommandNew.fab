@@ -1,0 +1,60 @@
+use io;
+use path;
+use system;
+use date;
+
+define command_new_console(string name, bool hello_world) -> void
+{
+    string current_path = system_output("cd").trim();
+    string _name = name;
+    int i = 1;
+
+    while (path_exists(current_path + path_sep + _name))
+    {
+        _name = name + i.to_str();
+        i++;
+    }
+
+    mkdir(current_path + path_sep + _name);
+
+    string main_file_path = current_path + path_sep + _name + path_sep + "main.fab";
+
+    file main = file(main_file_path, "w");
+
+    if !main.is_open()
+    {
+        writeln $"Error! File: {main_file_path} not found!";
+        return;
+    }
+
+    if hello_world
+    {
+        main.put($"// Project {_name} created: {day_now}.{month_now}.{year_now}\n\n");
+        main.put("define main() -> int\n{\n\twriteln \"Hello, World!\";\n}");
+    }
+
+    main.close();
+
+    writeln "Success!";
+
+    delete main;
+}
+
+define info() -> string
+{
+    return "-h - show this message\n"
+           "\n"
+           "Types of projects:\n"
+           "none\t- null project\n"
+           "console\t- project with a message\n";
+}
+
+define _new(list<string> args) -> void
+{
+    if args[2] == "none"
+        command_new_console(args.length() == 4 ? args[3] : "Project", false);
+    if args[2] == "console"
+        command_new_console(args.length() == 4 ? args[3] : "ConsoleProject", true);
+    
+    return;
+}

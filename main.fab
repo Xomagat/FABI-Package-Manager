@@ -1,3 +1,5 @@
+use "src/CommandNew.fab";
+
 const string VERSION = "v0.1";
 
 define main(list<string> args) -> int
@@ -8,6 +10,25 @@ define main(list<string> args) -> int
     if args[1] == "-v" || args[1] == "--version"
     {
         writeln $"FABI: {VERSION}";
+        return 0;
+    }
+
+    if args[1] == "new"
+    {
+        if args.length() == 2
+        {
+            writeln "While 'new' need argument! Try add -h";
+            return 0;
+        }
+
+        if args[2] == "-h"
+        {
+            writeln info();
+            return 0;
+        }
+
+        _new(args);
+
         return 0;
     }
 }
