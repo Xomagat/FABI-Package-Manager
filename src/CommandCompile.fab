@@ -5,6 +5,13 @@ use path;
 define command_compile(string platform) -> void
 {
     string current_path = system_output("cd").trim();
+
+    if !is_file((current_path + path_sep + "run.json"))
+    {
+        writeln "'run.json' not found!";
+        return;
+    }
+
     json rules = json_load((current_path + path_sep + "run.json"));
 
     string name = rules.get_str("name");

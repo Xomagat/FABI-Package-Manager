@@ -18,8 +18,10 @@ define command_new_console(string name, bool hello_world) -> void
     mkdir(current_path + path_sep + _name);
 
     string main_file_path = current_path + path_sep + _name + path_sep + "main.fab";
+    string json_file_path = current_path + path_sep + _name + path_sep + "run.json";
 
     file main = file(main_file_path, "w");
+    file _json = file(json_file_path, "w");
 
     if !main.is_open()
     {
@@ -32,6 +34,8 @@ define command_new_console(string name, bool hello_world) -> void
         main.put($"// Project {_name} created: {day_now}.{month_now}.{year_now}\n\n");
         main.put("define main() -> int\n{\n\twriteln \"Hello, World!\";\n}");
     }
+
+    _json.putln("{\n\t\"name\": \"" + _name + "\"\n}");
 
     main.close();
 
