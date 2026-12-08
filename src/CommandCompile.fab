@@ -1,0 +1,29 @@
+use json;
+use system;
+use path;
+
+define command_compile(string platform) -> void
+{
+    string current_path = system_output("cd").trim();
+    json rules = json_load((current_path + path_sep + "run.json"));
+
+    string name = rules.get_str("name");
+    string cmd;
+
+    if platform == "win"
+    {
+        cmd = $"fab \"{current_path + path_sep + "main.fab"}\" -o \"{current_path + path_sep + name + ".exe"}\" -V";
+    }
+    else if platform == "lin"
+    {
+        cmd = $"fab {current_path + path_sep + "main.fab"} -o {current_path + path_sep + name} -V";
+    }
+    else
+    {
+        writeln "FAB# doesn`t support this platform!";
+        return;
+    }
+
+    writeln cmd;
+    writeln system_output(cmd);
+}

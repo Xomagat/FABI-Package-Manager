@@ -1,4 +1,7 @@
+use system;
+
 use "src/CommandNew.fab";
+use "src/CommandCompile.fab";
 
 const string VERSION = "v0.1";
 
@@ -28,7 +31,11 @@ define main(list<string> args) -> int
         }
 
         _new(args);
-
-        return 0;
     }
+    else if args[1] == "compile"
+    {
+        command_compile(args.length() == 3 ? args[2] : get_platform().substr(0, 3));
+    }
+
+    return 0;
 }
