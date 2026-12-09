@@ -5,6 +5,17 @@ use "src/CommandCompile.fab";
 
 const string VERSION = "v0.1";
 
+define main_info() -> void
+{
+    writeln "FABI Package Manager\t" + VERSION + "\n\n"
+            "Flags:\n"
+            "-h / --help\t - show this message\n"
+            "-v / --version\t - show app version\n"
+            "\nCommands:\n"
+            "new\t - allows you to create a new project\n"
+            "compile\t - compiles the project";
+}
+
 define main(list<string> args) -> int
 {
     if args.length() == 1
@@ -13,6 +24,12 @@ define main(list<string> args) -> int
     if args[1] == "-v" || args[1] == "--version"
     {
         writeln $"FABI: {VERSION}";
+        return 0;
+    }
+
+    if args[1] == "-h" || args[1] == "--help"
+    {
+        main_info();
         return 0;
     }
 
@@ -26,7 +43,7 @@ define main(list<string> args) -> int
 
         if args[2] == "-h"
         {
-            writeln info();
+            info();
             return 0;
         }
 
@@ -34,7 +51,12 @@ define main(list<string> args) -> int
     }
     else if args[1] == "compile"
     {
-        command_compile(args.length() == 3 ? args[2] : get_platform().substr(0, 3));
+        if args.length() >= 3
+        {
+            writeln "Sorry, cross-compilation is not available yet.";
+            return 0;
+        }
+        command_compile(/*args.length() == 3 ? args[2] : */get_platform().substr(0, 3));
     }
 
     return 0;

@@ -44,13 +44,13 @@ define command_new_console(string name, bool hello_world) -> void
     delete main;
 }
 
-define info() -> string
+define info() -> void
 {
-    return "-h - show this message\n"
-           "\n"
-           "Types of projects:\n"
-           "none\t- null project\n"
-           "console\t- project with a message\n";
+    writeln "-h - show this message\n"
+            "\n"
+            "Types of projects:\n"
+            "none\t- null project\n"
+            "console\t- project with a message\n";
 }
 
 define _new(list<string> args) -> void
